@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Colonist 1v1 Assist",
+  "version": "0.2.0",
+  "description": "Card counter and starting-spot helper for colonist.io 1v1 games. Reads the game log, and the board when you ask it to.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Colonist 1v1 Assist: read the board off the screen",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "commands": {
+    "read-board": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "Read the board off the screen"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://colonist.io/*"
+      ],
+      "js": [
+        "src/tracker.js",
+        "src/advisor.js",
+        "src/boardreader.js",
+        "src/logreader.js",
+        "src/panel.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

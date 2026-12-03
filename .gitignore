@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# packaged builds
+*.zip
+*.crx
+*.pem
+
+# kept local
+tests/
